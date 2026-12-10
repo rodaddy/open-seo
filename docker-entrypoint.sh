@@ -36,4 +36,11 @@ else
   printf '%s' "$FINGERPRINT" > "$FP_FILE"
 fi
 
+# The local miniflare trace store (wrangler.jsonc observability) is a directory
+# of SQLite files (plus WAL) that only grows (580M on the k3s PVC by 2026-12-10, SOF-31985) and no
+# miniflare option caps it. Nothing reads it in self-host, so drop it at every
+# start, before the server opens it.
+# shortcut: grows between restarts (~33 MB/day seen); add a periodic wipe if the pod runs months without a restart
+rm -rf .wrangler/state/v3/observability || echo "trace store wipe failed; starting anyway" >&2
+
 exec pnpm exec vite preview --host 0.0.0.0 --port "${PORT:-3001}"
