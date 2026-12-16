@@ -18,6 +18,7 @@ concurrency:
 jobs:
   ci:
     runs-on: forgejo-mvp
+    timeout-minutes: 30
     container: node:22-bookworm
 
     steps:
