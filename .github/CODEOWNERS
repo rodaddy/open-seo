@@ -2,7 +2,6 @@
 /.github/ @bensenescu
 /.greptile/ @bensenescu
 /AGENTS.md @bensenescu
-/CLAUDE.md @bensenescu
 /.agents/skills/ @bensenescu
 
 # Plugin distribution — these files define the MCP endpoint and skills
